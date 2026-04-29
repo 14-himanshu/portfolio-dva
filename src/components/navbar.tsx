@@ -1,49 +1,61 @@
-"use client"
+"use client";
 
-import React, { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Home, User, Briefcase, Code, Mail, Moon, Sun } from "lucide-react"
-import { FaGithub, FaLinkedin } from "react-icons/fa"
-import { useTheme } from "next-themes"
-import { cn } from "@/lib/utils"
-import Link from "next/link"
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Home,
+  User,
+  Briefcase,
+  Code,
+  Mail,
+  FileText,
+  Moon,
+  Sun,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const navItems = [
   { name: "Home", href: "#home", icon: Home },
   { name: "Experience", href: "#experience", icon: Briefcase },
   { name: "Projects", href: "#projects", icon: Code },
+  { name: "Resume", href: "/resume", icon: FileText },
   { name: "Skills", href: "#skills", icon: User },
   { name: "Contact", href: "#contact", icon: Mail },
-]
+];
 
 export function Navbar() {
-  const { theme, setTheme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [activeItem, setActiveItem] = useState("Home")
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null)
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeItem, setActiveItem] = useState("Home");
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   useEffect(() => {
-    setMounted(true)
+    setMounted(true);
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-      
-      const sections = navItems.map(item => item.href.substring(1))
+      setScrolled(window.scrollY > 20);
+
+      const sections = navItems.map((item) => item.href.substring(1));
       for (const section of sections.reverse()) {
-        const element = document.getElementById(section)
+        const element = document.getElementById(section);
         if (element && window.scrollY >= element.offsetTop - 150) {
-          setActiveItem(navItems.find(i => i.href === `#${section}`)?.name || "Home")
-          break
+          setActiveItem(
+            navItems.find((i) => i.href === `#${section}`)?.name || "Home",
+          );
+          break;
         }
       }
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  if (!mounted) return null
+  if (!mounted) return null;
 
-  const currentTheme = theme === 'system' ? resolvedTheme : theme
+  const currentTheme = theme === "system" ? resolvedTheme : theme;
 
   return (
     <nav className="fixed top-8 left-0 right-0 z-[100] flex justify-center px-6">
@@ -52,12 +64,12 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         className={cn(
           "flex items-center gap-1.5 px-3 py-2 rounded-[2.5rem] border transition-all duration-500 glass",
-          scrolled ? "scale-95 translate-y-[-5px]" : "scale-100"
+          scrolled ? "scale-95 translate-y-[-5px]" : "scale-100",
         )}
       >
         <div className="flex items-center gap-1">
           {navItems.map((item) => {
-            const isActive = activeItem === item.name
+            const isActive = activeItem === item.name;
             return (
               <Link
                 key={item.name}
@@ -66,18 +78,22 @@ export function Navbar() {
                 onMouseLeave={() => setHoveredItem(null)}
                 className={cn(
                   "relative p-2.5 rounded-full transition-all duration-300 group",
-                  isActive ? "bg-primary/5 dark:bg-primary/10" : "hover:bg-primary/5"
+                  isActive
+                    ? "bg-primary/5 dark:bg-primary/10"
+                    : "hover:bg-primary/5",
                 )}
               >
-                <item.icon 
+                <item.icon
                   className={cn(
                     "w-5 h-5 transition-colors duration-300",
-                    isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
-                  )} 
+                    isActive
+                      ? "text-primary"
+                      : "text-muted-foreground group-hover:text-foreground",
+                  )}
                 />
-                
+
                 {isActive && (
-                  <motion.div 
+                  <motion.div
                     layoutId="activeDot"
                     className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary"
                   />
@@ -96,7 +112,7 @@ export function Navbar() {
                   )}
                 </AnimatePresence>
               </Link>
-            )
+            );
           })}
         </div>
 
@@ -117,7 +133,7 @@ export function Navbar() {
           >
             <FaLinkedin className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
           </Link>
-          
+
           <button
             onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
             className="p-2.5 hover:bg-primary/5 rounded-full transition-all group"
@@ -131,5 +147,5 @@ export function Navbar() {
         </div>
       </motion.div>
     </nav>
-  )
+  );
 }
