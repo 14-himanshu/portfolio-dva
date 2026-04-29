@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: 1.25rem;
+  --radius-md: calc(1.25rem - 2px);
+  --radius-sm: calc(1.25rem - 4px);
+}
+
+@layer base {
+  :root {
+    /* Premium Data Theme: Off-white with mint/emerald undertones */
+    --background: oklch(0.99 0.01 160);
+    --foreground: oklch(0.2 0.02 160);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.02 160);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.02 160);
+    --primary: oklch(0.4 0.08 160); /* Emerald/Teal */
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.94 0.02 160);
+    --secondary-foreground: oklch(0.4 0.08 160);
+    --muted: oklch(0.96 0.02 160);
+    --muted-foreground: oklch(0.5 0.02 160);
+    --accent: oklch(0.94 0.02 160);
+    --accent-foreground: oklch(0.4 0.08 160);
+    --destructive: oklch(0.6 0.18 25);
+    --destructive-foreground: oklch(0.99 0 0);
+    --border: oklch(0.9 0.02 160);
+    --input: oklch(0.9 0.02 160);
+    --ring: oklch(0.4 0.08 160);
+  }
+
+  .dark {
+    /* Premium Data Theme: Deep forest/charcoal */
+    --background: oklch(0.12 0.02 160);
+    --foreground: oklch(0.98 0.01 160);
+    --card: oklch(0.14 0.02 160);
+    --card-foreground: oklch(0.98 0.01 160);
+    --popover: oklch(0.12 0.02 160);
+    --popover-foreground: oklch(0.98 0.01 160);
+    --primary: oklch(0.98 0.01 160);
+    --primary-foreground: oklch(0.12 0.02 160);
+    --secondary: oklch(0.2 0.03 160);
+    --secondary-foreground: oklch(0.98 0.01 160);
+    --muted: oklch(0.18 0.02 160);
+    --muted-foreground: oklch(0.6 0.02 160);
+    --accent: oklch(0.2 0.03 160);
+    --accent-foreground: oklch(0.98 0.01 160);
+    --destructive: oklch(0.4 0.15 25);
+    --destructive-foreground: oklch(0.98 0.01 160);
+    --border: oklch(0.22 0.02 160);
+    --input: oklch(0.22 0.02 160);
+    --ring: oklch(0.85 0.02 160);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border selection:bg-primary/10 selection:text-primary transition-colors duration-300;
+  }
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+/* Data-Focused Gradient System */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600;
+}
+
+.dark .text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-emerald-300 via-teal-300 to-cyan-400;
+}
+
+.glass {
+  @apply bg-background/60 backdrop-blur-2xl border border-foreground/5;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass {
+  @apply bg-background/40 backdrop-blur-2xl border border-white/5;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.shimmer {
+  @apply relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_3s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.mesh-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(at 0% 0%, oklch(from var(--primary) l c h / 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, oklch(from var(--secondary) l c h / 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, oklch(from var(--primary) l c h / 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, oklch(from var(--secondary) l c h / 0.1) 0px, transparent 50%);
+  filter: blur(100px);
+  z-index: -1;
+}
+
+.dark .mesh-gradient {
+  background: 
+    radial-gradient(at 0% 0%, oklch(from var(--primary) l c h / 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, oklch(from var(--secondary) l c h / 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, oklch(from var(--primary) l c h / 0.08) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, oklch(from var(--secondary) l c h / 0.12) 0px, transparent 50%);
+}
