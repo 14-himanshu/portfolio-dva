@@ -43,10 +43,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-6xl md:text-8xl lg:text-[10rem] font-bold font-outfit tracking-tighter leading-[0.9] mb-10"
+          className="mx-auto max-w-none text-center text-balance text-4xl sm:text-5xl md:text-6xl lg:text-[clamp(4rem,7vw,6.5rem)] font-bold font-outfit tracking-tighter leading-[0.92] md:leading-[0.9] mb-12"
         >
-          Turning data into <br />
-          <span className="text-gradient">decisions</span>.
+          <span className="block">Turning data into</span>
+          <span className="text-gradient block whitespace-nowrap">
+            decisions.
+          </span>
         </motion.h1>
 
         {/* Subtext */}
